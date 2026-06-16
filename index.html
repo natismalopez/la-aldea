@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Aldea · Donde criar es más fácil cuando lo hacemos juntos</title>
+<meta name="description" content="La Aldea: vivienda en comunidad para familias monoparentales. No se renta un departamento, se hace aldea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#F7F1E4;        /* fondo cálido */
+    --crema-2:#EFE7D5;      /* fondo alterno */
+    --olivo:#5C6B3D;        /* verde marca (logo) */
+    --olivo-hondo:#454F2C;  /* olivo profundo */
+    --terra:#C97B5C;        /* terracota */
+    --barro:#7A4A3A;        /* barro / El Nido */
+    --tinta:#2E2A22;        /* texto */
+    --tinta-suave:#5b5446;  /* texto secundario */
+    --linea:#d8cdb6;        /* hairline */
+    --blanco:#FFFDF8;
+    --r:18px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--crema);
+    color:var(--tinta);
+    font-family:"DM Sans",system-ui,sans-serif;
+    font-size:18px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.01em}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+    color:var(--olivo);display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--terra)}
+
+  /* ---------- glifo de marca (casa + brote) ---------- */
+  .glyph{width:1em;height:1em;flex:0 0 auto}
+  .glyph path,.glyph line{stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(247,241,228,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:.55rem;font-family:"Fraunces",serif;font-weight:600;font-size:1.25rem;letter-spacing:.02em;color:var(--olivo-hondo)}
+  .brand .glyph{font-size:1.6rem;color:var(--olivo)}
+  .nav nav{display:none;gap:1.6rem;font-size:.92rem;font-weight:500}
+  .nav nav a{text-decoration:none;color:var(--tinta-suave);padding:.2rem 0;border-bottom:1.5px solid transparent;transition:.2s}
+  .nav nav a:hover{color:var(--olivo);border-color:var(--terra)}
+  @media(min-width:820px){.nav nav{display:flex}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;color:var(--blanco);overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,42,34,.18) 0%,rgba(46,42,34,.35) 45%,rgba(46,42,34,.82) 100%)}
+  .hero-inner{position:relative;z-index:2;padding:0 0 64px}
+  .hero .eyebrow{color:#f3e6c9}
+  .hero .eyebrow::before{background:var(--terra)}
+  .hero h1{font-size:clamp(2.5rem,7vw,5rem);margin:.5rem 0 .9rem;max-width:14ch;font-weight:500}
+  .hero h1 em{font-style:italic;color:#f0c9a8}
+  .hero p{font-size:clamp(1.05rem,2.5vw,1.4rem);max-width:46ch;color:#f4ead8}
+  .hero .slogan{margin-top:1.4rem;font-family:"Fraunces",serif;font-style:italic;font-size:1.15rem;color:#eadcc2}
+
+  /* ---------- secciones ---------- */
+  .section{padding:84px 0}
+  .section--alt{background:var(--crema-2)}
+  .section--olivo{background:var(--olivo-hondo);color:#f3eeddff}
+  .section-head{max-width:60ch;margin-bottom:48px}
+  .section-head h2{font-size:clamp(1.9rem,4.5vw,3rem);margin:.6rem 0 .5rem}
+  .section-head p{color:var(--tinta-suave);font-size:1.08rem}
+  .section--olivo .section-head p,.section--olivo .lead{color:#ded6c2}
+  .section--olivo .eyebrow{color:#cdd6ab}
+
+  /* promesa: imagen + texto */
+  .split{display:grid;gap:40px;align-items:center}
+  @media(min-width:860px){.split{grid-template-columns:1fr 1fr;gap:64px}.split.rev .media{order:2}}
+  .media{border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px -28px rgba(46,42,34,.55)}
+  .media img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .lead{font-size:1.18rem;color:var(--tinta-suave)}
+  .lead strong{color:var(--tinta);font-weight:600}
+  .pull{font-family:"Fraunces",serif;font-size:clamp(1.5rem,3.5vw,2.1rem);line-height:1.25;color:var(--olivo-hondo);font-weight:500;margin:.2rem 0 1rem}
+
+  /* pilares */
+  .pilares{display:grid;gap:24px}
+  @media(min-width:760px){.pilares{grid-template-columns:repeat(3,1fr)}}
+  .pilar{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:30px 26px;transition:.25s}
+  .pilar:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(46,42,34,.45)}
+  .pilar .n{font-family:"Fraunces",serif;font-style:italic;color:var(--terra);font-size:1.1rem}
+  .pilar h3{font-size:1.32rem;margin:.5rem 0 .55rem;color:var(--olivo-hondo)}
+  .pilar p{color:var(--tinta-suave);font-size:1rem}
+
+  /* espacios */
+  .espacios-grid{display:grid;gap:40px;align-items:start}
+  @media(min-width:920px){.espacios-grid{grid-template-columns:1.05fr .95fr;gap:56px}}
+  .espacios-list{display:flex;flex-direction:column;gap:6px}
+  .espacio{display:flex;gap:18px;padding:18px 12px;border-bottom:1px solid var(--linea);align-items:flex-start}
+  .espacio:last-child{border-bottom:none}
+  .espacio .ic{width:46px;height:46px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:var(--crema-2);color:var(--olivo)}
+  .section--olivo .espacio{border-color:rgba(255,255,255,.14)}
+  .section--olivo .espacio .ic{background:rgba(255,255,255,.08);color:#dfe6c4}
+  .espacio .ic svg{width:22px;height:22px}
+  .espacio h3{font-size:1.18rem;color:inherit;margin-bottom:.1rem}
+  .espacio span{color:var(--tinta-suave);font-size:.97rem}
+  .section--olivo .espacio span{color:#cfc7b3}
+  .espacio:nth-child(5) .ic{color:var(--barro)}
+
+  /* banda imagen completa */
+  .band{position:relative;min-height:60vh;display:flex;align-items:center;color:var(--blanco);overflow:hidden}
+  .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,42,34,.78),rgba(46,42,34,.32))}
+  .band-inner{position:relative;z-index:2;max-width:46ch;padding:56px 0}
+  .band h2{font-size:clamp(1.8rem,4.5vw,2.8rem);margin:.6rem 0 .7rem}
+  .band p{color:#efe6d6;font-size:1.1rem}
+
+  /* personas */
+  .personas{display:grid;gap:30px}
+  @media(min-width:780px){.personas{grid-template-columns:1fr 1fr}}
+  .persona{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+  .persona img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .persona .body{padding:26px 26px 30px}
+  .persona .name{font-family:"Fraunces",serif;font-size:1.3rem;color:var(--olivo-hondo)}
+  .persona .role{font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:1rem}
+  .persona blockquote{font-family:"Fraunces",serif;font-style:italic;font-size:1.18rem;line-height:1.4;color:var(--tinta);border-left:3px solid var(--terra);padding-left:16px}
+
+  /* cierre */
+  .cierre{text-align:center}
+  .cierre .glyph{font-size:3rem;color:#cdd6ab;margin:0 auto 1.4rem}
+  .cierre h2{font-size:clamp(2rem,6vw,3.4rem);max-width:18ch;margin:0 auto .8rem}
+  .cierre .slogan{font-family:"Fraunces",serif;font-style:italic;font-size:1.3rem;color:#e7dcc4;margin-bottom:2rem}
+  .palabras{display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:center;max-width:40ch;margin:0 auto}
+  .palabras span{font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;color:#cdd6ab;border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:.4rem .9rem}
+
+  footer{background:var(--crema);padding:40px 0;border-top:1px solid var(--linea);text-align:center}
+  footer .brand{justify-content:center;margin-bottom:.6rem}
+  footer p{font-size:.84rem;color:var(--tinta-suave)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .pilar:hover{transform:none}
+  }
+  a:focus-visible,nav a:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- glifo reutilizable: casa con brote -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="aldea-glyph" viewBox="0 0 24 24">
+    <path d="M4 11.5 12 5l8 6.5"/>
+    <path d="M6 11v8h12v-8"/>
+    <path d="M12 19v-5"/>
+    <path d="M12 14c-1.6 0-2.7-1-2.7-2.4 1.7 0 2.7 1 2.7 2.4Z"/>
+    <path d="M12 14c1.6 0 2.7-1 2.7-2.4-1.7 0-2.7 1-2.7 2.4Z"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><svg class="glyph"><use href="#aldea-glyph"/></svg> La Aldea</div>
+    <nav>
+      <a href="#promesa">La promesa</a>
+      <a href="#pilares">Por qué</a>
+      <a href="#espacios">Los espacios</a>
+      <a href="#familias">Para quién</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="img/comunidad.png" alt="Familias conviviendo en el área común de La Aldea: adultos y niños jugando y compartiendo">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Vivienda en comunidad para familias monoparentales</span>
+    <h1>Aquí no se renta un departamento. Se hace <em>aldea</em>.</h1>
+    <p>Una infancia rodeada de niños y de cuidado, junto a familias que eligieron lo mismo que tú.</p>
+    <div class="slogan">Donde criar es más fácil cuando lo hacemos juntos.</div>
+  </div>
+</section>
+
+<!-- PROMESA -->
+<section class="section" id="promesa">
+  <div class="wrap split">
+    <div class="media reveal"><img src="img/abrazo.png" alt="Un padre abraza a sus dos hijos en el sillón de casa"></div>
+    <div class="reveal">
+      <span class="eyebrow">La promesa</span>
+      <p class="pull">Criar no debería ser una tarea solitaria.</p>
+      <p class="lead">La Aldea no resuelve un problema de metros cuadrados, resuelve la falta de tiempo, la red de apoyo que no está cerca y la tranquilidad de saber con quién crecen tus hijos. <strong>No vendemos vivienda, damos una infancia acompañada.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="section section--alt" id="pilares">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Por qué La Aldea</span>
+      <h2>Tres cosas que cambian todo.</h2>
+      <p>No es una amenidad más. Es una forma distinta de criar y de pertenecer.</p>
+    </div>
+    <div class="pilares">
+      <div class="pilar reveal">
+        <div class="n">— el protagonista —</div>
+        <h3>Tu hijo, acompañado</h3>
+        <p>Crece rodeado de otros niños, de tardes compartidas y de adultos que también lo quieren bien. Una infancia con tribu.</p>
+      </div>
+      <div class="pilar reveal">
+        <div class="n">— el vínculo —</div>
+        <h3>Vecinos por propósito</h3>
+        <p>Nadie juzga a nadie. Las familias se reúnen porque quieren lo mismo: que sus hijos crezcan bien. Un pacto de convivencia, no un filtro.</p>
+      </div>
+      <div class="pilar reveal">
+        <div class="n">— el tiempo —</div>
+        <h3>Las tardes que vuelven</h3>
+        <p>El cuidado, las comidas y los traslados dejan de ser una carga solitaria. Lo que recuperas es presencia con tus hijos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPACIOS -->
+<section class="section section--olivo" id="espacios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">El mapa de la aldea</span>
+      <h2>Cada espacio, un rincón del pueblo.</h2>
+      <p>Las áreas comunes dejan de ser amenidades y se vuelven los lugares donde la comunidad sucede.</p>
+    </div>
+    <div class="espacios-grid">
+      <div class="media reveal"><img src="img/espacios.png" alt="Vista del conjunto La Aldea con sus espacios comunes señalados"></div>
+      <div class="espacios-list reveal">
+        <div class="espacio">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M6 12a6 6 0 0 1 12 0M9 5v2M12 4v3M15 5v2M4 16h16l-1 3H5z"/></svg></div>
+          <div><h3>La Mesa</h3><span>La cocina común y las comidas. Donde el día se comparte.</span></div>
+        </div>
+        <div class="espacio">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v14H4zM13 5h7v14h-7M4 5a2 2 0 0 1 4 0M13 5a2 2 0 0 1 4 0"/></svg></div>
+          <div><h3>El Taller</h3><span>Estudio y aprendizaje. Las tardes de tarea, acompañadas.</span></div>
+        </div>
+        <div class="espacio">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.4"/><circle cx="16" cy="8" r="2.4"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M13 19c0-3 2.2-5 5-5 1 0 1.9.3 2.7.8"/></svg></div>
+          <div><h3>La Plaza</h3><span>Juego y convivencia. El corazón donde los niños se encuentran.</span></div>
+        </div>
+        <div class="espacio">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c0-5 0-9 0-9M12 11c-3 0-5-2-5-5 3 0 5 2 5 5M12 11c3 0 5-2 5-5-3 0-5 2-5 5"/></svg></div>
+          <div><h3>El Jardín</h3><span>Descanso y conexión. La terraza al aire libre para respirar.</span></div>
+        </div>
+        <div class="espacio">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-6-4.2-8-8a4.2 4.2 0 0 1 8-1.6A4.2 4.2 0 0 1 20 12c-2 3.8-8 8-8 8Z"/></svg></div>
+          <div><h3>El Nido</h3><span>Apoyo y cuidado. La red que sostiene cuando hace falta.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDA: entorno -->
+<section class="band">
+  <img src="img/taller.png" alt="Una madre acompaña a tres niños mientras hacen la tarea en una mesa">
+  <div class="wrap"><div class="band-inner reveal">
+    <span class="eyebrow" style="color:#f0c9a8">El entorno donde crecen</span>
+    <h2>Un lugar para estudiar, jugar y desarrollarse.</h2>
+    <p>Si tu hijo necesita estudiar por la tarde, hacer la tarea o simplemente jugar con otros niños, en La Aldea hay un espacio y una comunidad esperándolo.</p>
+  </div></div>
+</section>
+
+<!-- PERSONAS -->
+<section class="section" id="familias">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Para quién es</span>
+      <h2>Hecho para quien cría en solitario.</h2>
+      <p>Madres y padres solteros que trabajan, que quieren lo mejor para sus hijos y que ya no quieren hacerlo todo solos.</p>
+    </div>
+    <div class="personas">
+      <article class="persona reveal">
+        <img src="img/mariana.png" alt="Una madre y su hija estudian juntas en casa, sonriendo">
+        <div class="body">
+          <div class="name">Mariana, 35</div>
+          <div class="role">Mamá de una hija de 8</div>
+          <blockquote>«Quiero dejar de sentir que le fallo por trabajar, y darle un lugar donde crezca feliz y acompañada.»</blockquote>
+        </div>
+      </article>
+      <article class="persona reveal">
+        <img src="img/carlos.png" alt="Un padre lee un libro con sus dos hijos en el sillón">
+        <div class="body">
+          <div class="name">Carlos, 38</div>
+          <div class="role">Papá de dos, trabajo híbrido</div>
+          <blockquote>«Quiero que mis hijos crezcan rodeados de otros niños y de adultos que también los cuiden.»</blockquote>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="section section--olivo cierre">
+  <div class="wrap reveal">
+    <svg class="glyph"><use href="#aldea-glyph"/></svg>
+    <h2>La Aldea. Crecer juntos.</h2>
+    <div class="slogan">Donde criar es más fácil cuando lo hacemos juntos.</div>
+    <div class="palabras">
+      <span>Infancia</span><span>Acompañamiento</span><span>Propósito</span>
+      <span>Presencia</span><span>Tribu</span><span>Raíces</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg class="glyph" style="color:var(--olivo)"><use href="#aldea-glyph"/></svg> La Aldea</div>
+    <p>Estado de México · 2026 — Proyecto conceptual de campaña. Mercadotecnia Sensorial y Experiencial.</p>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
